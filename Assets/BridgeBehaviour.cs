@@ -31,7 +31,7 @@ public class BridgeBehaviour : MonoBehaviour
                 //Create new bridge platform 
                 var newPlatform = new GameObject("BridgePlatform" + i +" , " + j)
                     .AddComponent<BridgePlatform>();
-                newPlatform.transform.position =transform.position + Vector3.left *(width)/2 + new Vector3(j,0,i) * spacing;
+                newPlatform.transform.position =transform.position + Vector3.left *(spacing *width-1)/2 + (new Vector3(j,0,i) * spacing);
                 
                 platformLane[j] = newPlatform;
             }
