@@ -250,7 +250,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!4 &2272000284927485783 stripped
 Transform:
@@ -350,7 +353,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!4 &3195574625862534528 stripped
 Transform:
@@ -455,7 +461,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!1001 &5545324331953298116
 PrefabInstance:
@@ -550,7 +559,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!4 &5439867193348422959 stripped
 Transform:
@@ -655,7 +667,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!1001 &6321118912032932361
 PrefabInstance:
@@ -755,7 +770,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!1001 &6953118630971826448
 PrefabInstance:
@@ -855,7 +873,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0
 --- !u!1001 &8529593743049473636
 PrefabInstance:
@@ -955,5 +976,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d47322ccffacae4fbb9f2097a5d59b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgePlatformSegmentBehaviour
-  targetTransform: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  targetRotation: {x: 0, y: 0, z: 0, w: 0}
+  movementSpeed: 6
+  rotationSpeed: 0.35
   active: 0

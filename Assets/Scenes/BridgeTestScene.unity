@@ -148,8 +148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcc96828bafee94a9e14f27a4b7902f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgeBehaviour
-  spacing: 2
-  width: 2
+  spacing: 1
+  widthPattern: 0100000002000000u
   length: 10
   blocksParent: {fileID: 1589613821}
 --- !u!4 &34342463
