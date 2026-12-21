@@ -6,31 +6,36 @@ public class BridgeBehaviour : MonoBehaviour
 {
     [Header("Bridge dimensions")]
     public float spacing = 1; 
-    public uint width = 2;
+    //public uint width = 2;
+    public List<uint> widthPattern; 
     public uint length = 10;
 
     [Header("Object references")]
     public Transform blocksParent;
-    private BridgePlatform[,] _bridgePlatforms;
+    //private BridgePlatform[,] _bridgePlatforms;
+    private BridgePlatform[][] _bridgePlatforms;
     private Stack<BridgeBlockBehaviour> _blocks;
     
     private int segmentsPerPlatform = 4;
     
     void Start()
     {
-        _bridgePlatforms = new BridgePlatform[width, length];
+        _bridgePlatforms = new BridgePlatform[length][];
         
-        for (int i = 0; i < width; i++)
+        for (int i = 0; i < length; i++)
         {
-            for (int j = 0; j < length; j++)
+            BridgePlatform[] platformLane = new BridgePlatform[widthPattern[i % widthPattern.Count]];
+            var width = widthPattern[i % widthPattern.Count];
+            for (int j = 0; j < width ; j++)
             {
                 //Create new bridge platform 
                 var newPlatform = new GameObject("BridgePlatform" + i +" , " + j)
                     .AddComponent<BridgePlatform>();
                 newPlatform.transform.position =transform.position + Vector3.left *(width)/2 + new Vector3(i,0,j) * spacing;
                 
-                _bridgePlatforms[i, j] = newPlatform;
+                platformLane[j] = newPlatform;
             }
+            _bridgePlatforms[i] = platformLane;
         }
 
         StartCoroutine(FirstFrame());
@@ -47,28 +52,32 @@ public class BridgeBehaviour : MonoBehaviour
     {
         _blocks = new Stack<BridgeBlockBehaviour>(FindObjectsByType<BridgeBlockBehaviour>());
 
-        foreach (var platform in _bridgePlatforms)
+        foreach (var platformLane in _bridgePlatforms)
         {
-            while (_blocks.Peek().segments.Count == 0) _blocks.Pop();
-            
-            var diff = _blocks.Peek().segments.Count - segmentsPerPlatform;
-            if (diff < 0)
+            foreach (var platform in platformLane)
             {
-                platform.AddSegments(_blocks.Peek().takeSegments(segmentsPerPlatform+diff));
-                _blocks.Pop();
-                platform.AddSegments(_blocks.Peek().takeSegments(-diff));
-            }
-            else
-            {
-                platform.AddSegments(_blocks.Peek().takeSegments(segmentsPerPlatform));
+                while (_blocks.Peek().segments.Count == 0) _blocks.Pop();
+
+                var diff = _blocks.Peek().segments.Count - segmentsPerPlatform;
+                if (diff < 0)
+                {
+                    platform.AddSegments(_blocks.Peek().takeSegments(segmentsPerPlatform + diff));
+                    _blocks.Pop();
+                    platform.AddSegments(_blocks.Peek().takeSegments(-diff));
+                }
+                else
+                {
+                    platform.AddSegments(_blocks.Peek().takeSegments(segmentsPerPlatform));
+                }
             }
         }
     }
-    
+
     private void ActivatePlatforms()
     {
-        foreach (var platform in _bridgePlatforms)
-            foreach (var segement in platform.segments )
-                segement.active = true;
+        foreach (var platformLane in _bridgePlatforms)
+            foreach (var platform in platformLane)
+                foreach (var segment in platform.segments)
+                    segment.active = true;
     }
 }
